@@ -66,11 +66,20 @@
                         <h2 id="github-activity-title">GitHub activity</h2>
                         <a href="https://github.com/JonathanDistler" target="_blank" rel="noopener noreferrer">@JonathanDistler</a>
                     </div>
-                    <p class="github-stat"><span>Last commit</span><strong id="github-last-commit" aria-live="polite">Loading…</strong></p>
+                    <div class="github-stat"><span>Latest commit</span><strong id="github-last-commit" aria-live="polite">Loading…</strong></div>
                     <div class="github-stat"><span>Most active repository</span><strong id="github-most-active" aria-live="polite">Loading…</strong></div>
+                    <div class="github-stat">
+                        <span>Recent branches</span>
+                        <ul id="github-branches" class="github-branches"><li>Loading…</li></ul>
+                    </div>
                     <label class="activity-range-label" for="activity-days">Activity window <strong><span id="activity-days-value">30</span> days</strong></label>
                     <input id="activity-days" type="range" min="7" max="180" step="1" value="30" aria-describedby="activity-window-note">
-                    <p class="activity-window-note" id="activity-window-note">Based on public commits across my 30 most recently updated repositories.</p>
+                    <figure class="github-commit-graph" hidden>
+                        <figcaption id="github-commit-summary" aria-live="polite"></figcaption>
+                        <div class="github-commit-bars" id="github-commit-bars" role="img" aria-labelledby="github-commit-summary"></div>
+                        <div class="github-commit-dates" id="github-commit-dates" aria-hidden="true"><span></span><span></span></div>
+                    </figure>
+                    <p class="activity-window-note" id="activity-window-note">Public activity from up to 30 owned repositories and 12 branches found in recent pushes. Up to 100 commits per history, grouped by UTC date.</p>
                 </aside>
             </div>
         </div>
@@ -455,33 +464,31 @@ ejm   `.__|_______.'</pre>
 
             <div class="project-card" data-project="7">
                 <div class="project-image">
-                    <pre class="project-ascii household-cad-ascii" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢠⠗⠒⣗⠂⠀⠀⠀⠀⠀⠀⠸⢺⠒⢶⣷⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠄⠀⢠⢹⠻⠿⠷⠶⠶⠿⠿⠇⡆⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⡠⡶⠶⢾⢆⣀⡀⠀⠀⠀⠀⣀⣴⠗⠒⠲⢿⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⡈⠀⡇⠀⢸⡄⢀⣀⡀⠀⣀⣀⠀⢿⠀⠀⡀⠀⣆⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⢰⠁⠠⣧⠴⠚⠉⢀⣀⣀⣀⣀⣈⠙⠛⠲⢤⡇⠀⠼⡀⠀⠀⠀⠀⠀
-⠀⠀⠀⢠⠃⡠⠊⣁⡤⣶⣮⠽⠻⡛⡟⡟⡯⣽⣖⢦⣄⠙⢆⡀⢡⠀⠀⠀⠀⠀
-⠀⠀⢠⡯⠋⣠⣞⠷⣛⢥⠒⠁⠹⣶⣶⣾⠁⠑⢣⢟⠮⡹⢦⡙⢦⢢⠀⠀⠀⠀
-⠀⢠⡟⢡⣞⣝⢣⠕⠁⠙⣧⠀⢰⡿⣿⡿⠀⢠⡟⠁⠙⢜⠢⡳⡄⠹⣧⠀⠀⠀
-⢠⡝⢠⣟⢟⠢⣅⡀⠀⠀⡨⢗⣬⣭⣭⣭⡔⠨⡀⣠⠔⣃⡕⣳⣹⡄⢳⢁⠀⠀
-⣠⠁⣾⣿⣲⠁⠀⠙⢓⠾⢄⡀⠀⠀⠀⠈⢁⡤⠚⢗⠟⠉⠀⠱⣣⢿⠀⡇⡄⠀
+                    <pre class="project-ascii household-cad-ascii" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⢠⠗⠒⣗⠂⠀⠀⠀⠀⠀⠀⠸⢺⠒⢶⣷
+⠀⠀⠀⠀⠀⠀⠀⠄⠀⢠⢹⠻⠿⠷⠶⠶⠿⠿⠇⡆⠀⠀⣿
+⠀⠀⠀⠀⠀⠀⡠⡶⠶⢾⢆⣀⡀⠀⠀⠀⠀⣀⣴⠗⠒⠲⢿
+⠀⠀⠀⠀⠀⡈⠀⡇⠀⢸⡄⢀⣀⡀⠀⣀⣀⠀⢿⠀⠀⡀⠀⣆
+⠀⠀⠀⠀⢰⠁⠠⣧⠴⠚⠉⢀⣀⣀⣀⣀⣈⠙⠛⠲⢤⡇⠀⠼⡀
+⠀⠀⠀⢠⠃⡠⠊⣁⡤⣶⣮⠽⠻⡛⡟⡟⡯⣽⣖⢦⣄⠙⢆⡀⢡
+⠀⠀⢠⡯⠋⣠⣞⠷⣛⢥⠒⠁⠹⣶⣶⣾⠁⠑⢣⢟⠮⡹⢦⡙⢦⢢
+⠀⢠⡟⢡⣞⣝⢣⠕⠁⠙⣧⠀⢰⡿⣿⡿⠀⢠⡟⠁⠙⢜⠢⡳⡄⠹⣧
+⢠⡝⢠⣟⢟⠢⣅⡀⠀⠀⡨⢗⣬⣭⣭⣭⡔⠨⡀⣠⠔⣃⡕⣳⣹⡄⢳⢁
+⣠⠁⣾⣿⣲⠁⠀⠙⢓⠾⢄⡀⠀⠀⠀⠈⢁⡤⠚⢗⠟⠉⠀⠱⣣⢿⠀⡇⡄
 ⠘⠀⣿⣇⠌⣀⣀⣀⡞⠀⠀⠙⠲⣄⣤⡴⠭⠀⠀⠸⡦⣤⢤⡀⣼⢸⠀⢰⣷⣦
 ⢀⠀⣿⡇⢤⠉⠉⠉⣇⡀⠀⠐⠀⠙⠛⠀⠀⠀⠀⢠⠿⠛⠾⠉⢽⢸⠀⡘⡿⠿
-⠙⡀⢻⣿⠴⡀⠀⣁⣜⣄⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⣀⠀⠀⡠⡌⡿⢀⡇⡇⠀
-⠘⢳⠘⢧⢧⠥⡚⠉⠀⠈⢢⢄⠘⠛⠛⢛⣀⣤⠊⠀⠈⠛⡢⡽⣼⠁⡼⡸⠀⠀
-⠀⠑⣣⡈⢷⡹⣜⣀⡀⣠⡟⠁⠀⣮⣿⡇⠀⠹⣧⠀⢀⢴⢍⡾⠁⣴⡵⠁⠀⠀
-⠀⠀⠐⡝⢄⠙⢮⣗⠭⣋⠤⣀⣀⠫⠿⢇⠀⡤⣌⠮⣒⡵⠋⣠⢞⡽⠁⠀⠀⠀
-⠀⠀⠀⠘⡀⠀⢄⠍⠛⠚⠭⢶⣒⣚⣓⣓⡧⠭⠓⠛⡁⣠⠜⠁⢰⠁⠀⠀⠀⠀
-⠀⠀⠀⠀⠡⠀⠐⡟⠶⣧⣔⣂⣀⡀⢀⢀⣀⣢⣬⡷⠟⠃⠀⢀⠇⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠃⠀⡇⠀⠸⠈⠉⠉⠉⠉⠉⠉⠉⡇⡆⠀⠀⠀⣼⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠈⢄⣇⣀⣀⣠⠀⠀⠀⠀⠀⠀⠀⢃⣇⣀⣀⣠⣾⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⡏⠉⠙⣿⠀⠀⠀⠀⠀⠀⠀⢸⠋⠉⠉⢻⣾⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠰⡀⠀⡏⡏⠉⠉⠉⠉⠙⠛⢻⢸⠀⠀⡦⣼⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⢁⠒⢹⢇⠀⠀⠀⠀⠀⠀⠘⣿⠃⠘⣟⡻⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠈⢶⣾⣸⠉⠉⠉⠉⠉⠉⠉⣅⣷⠶⣟⡇⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣧⢷⠲⠒⠒⠀⠠⠤⠽⣙⣶⣿⠁⠀⠀⠀⠀⠀⠀
-                    </pre>
+⠙⡀⢻⣿⠴⡀⠀⣁⣜⣄⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⣀⠀⠀⡠⡌⡿⢀⡇⡇
+⠘⢳⠘⢧⢧⠥⡚⠉⠀⠈⢢⢄⠘⠛⠛⢛⣀⣤⠊⠀⠈⠛⡢⡽⣼⠁⡼⡸
+⠀⠑⣣⡈⢷⡹⣜⣀⡀⣠⡟⠁⠀⣮⣿⡇⠀⠹⣧⠀⢀⢴⢍⡾⠁⣴⡵⠁
+⠀⠀⠐⡝⢄⠙⢮⣗⠭⣋⠤⣀⣀⠫⠿⢇⠀⡤⣌⠮⣒⡵⠋⣠⢞⡽⠁
+⠀⠀⠀⠘⡀⠀⢄⠍⠛⠚⠭⢶⣒⣚⣓⣓⡧⠭⠓⠛⡁⣠⠜⠁⢰⠁
+⠀⠀⠀⠀⠡⠀⠐⡟⠶⣧⣔⣂⣀⡀⢀⢀⣀⣢⣬⡷⠟⠃⠀⢀⠇
+⠀⠀⠀⠀⠀⠃⠀⡇⠀⠸⠈⠉⠉⠉⠉⠉⠉⠉⡇⡆⠀⠀⠀⣼
+⠀⠀⠀⠀⠀⠈⢄⣇⣀⣀⣠⠀⠀⠀⠀⠀⠀⠀⢃⣇⣀⣀⣠⣾
+⠀⠀⠀⠀⠀⠀⠀⡏⠉⠙⣿⠀⠀⠀⠀⠀⠀⠀⢸⠋⠉⠉⢻⣾
+⠀⠀⠀⠀⠀⠀⠀⠰⡀⠀⡏⡏⠉⠉⠉⠉⠙⠛⢻⢸⠀⠀⡦⣼
+⠀⠀⠀⠀⠀⠀⠀⠀⢁⠒⢹⢇⠀⠀⠀⠀⠀⠀⠘⣿⠃⠘⣟⡻
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⢶⣾⣸⠉⠉⠉⠉⠉⠉⠉⣅⣷⠶⣟⡇
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣧⢷⠲⠒⠒⠀⠠⠤⠽⣙⣶⣿⠁</pre>
                     <div class="project-placeholder">Household CAD Practice</div>
                 </div>
                 <div class="project-content">
@@ -500,25 +507,22 @@ ejm   `.__|_______.'</pre>
 
             <div class="project-card" data-project="8">
                 <div class="project-image">
-                    <pre class="project-ascii torque-wrench-ascii" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⣿⣿⣿⡷⠤⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⢿⣿⠁⠁⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⢿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀
+                    <pre class="project-ascii torque-wrench-ascii" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⣿⣿⣿⡷⠤
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⢿⣿⠁⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⢿⣿⣿⣿⡀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣷⣿⣿⡿⠿⡿⢣⠀⠀⣀⡠⢤⢤⢤
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⣻⢹⢽⣟⣿⢿⠈⠂⠟⣁⣠⡷⠋⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⢄⠮⡎⢻⡜⣹⣷⣿⣿⣿⡇⠀⢡⢋⠁⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⢤⢲⠋⢃⠄⠥⣘⣠⡇⡀⣫⣵⡇⣀⣀⣐⠁⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣰⢾⢏⠇⠁⠉⠀⣀⡶⢏⠹⠁⠀⠁⠀⠀⠀⢿⡸⠇⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⢴⢞⡯⠪⢒⠣⣠⣤⡶⠻⠉⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⢴⣞⢯⡎⠒⢙⠠⣤⣼⡟⠋⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⢴⣾⡯⣿⡶⣋⢯⣹⣷⣖⠟⠙⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⣀⣤⣴⣾⣿⣾⣿⣿⣿⣾⣺⣿⠾⠋⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⣀⣤⣴⣾⣿⣿⣿⣿⣿⣿⣿⡿⡿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⢀⡶⠟⠛⢺⣟⣿⣿⣿⣿⡿⠟⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠸⣿⡀⠀⢀⣿⢞⠿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠙⠛⠛⠛⠉⠀⠀
-
-                    </pre>
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⣻⢹⢽⣟⣿⢿⠈⠂⠟⣁⣠⡷⠋
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⢄⠮⡎⢻⡜⣹⣷⣿⣿⣿⡇⠀⢡⢋⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⢤⢲⠋⢃⠄⠥⣘⣠⡇⡀⣫⣵⡇⣀⣀⣐⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣰⢾⢏⠇⠁⠉⠀⣀⡶⢏⠹⠁⠀⠁⠀⠀⠀⢿⡸⠇
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⢴⢞⡯⠪⢒⠣⣠⣤⡶⠻⠉⠂⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⢴⣞⢯⡎⠒⢙⠠⣤⣼⡟⠋⠀⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⢴⣾⡯⣿⡶⣋⢯⣹⣷⣖⠟⠙
+⠀⠀⠀⠀⠀⠀⣀⣤⣴⣾⣿⣾⣿⣿⣿⣾⣺⣿⠾⠋⠃
+⠀⠀⣀⣤⣴⣾⣿⣿⣿⣿⣿⣿⣿⡿⡿⠛⠉
+⢀⡶⠟⠛⢺⣟⣿⣿⣿⣿⡿⠟⠋⠁
+⠸⣿⡀⠀⢀⣿⢞⠿⠛⠉
+⠀⠙⠛⠛⠛⠉</pre>
                     <div class="project-placeholder">Mechanics of Materials</div>
                 </div>
                 <div class="project-content">
@@ -539,22 +543,20 @@ ejm   `.__|_______.'</pre>
 
             <div class="project-card" data-project="9">
                 <div class="project-image">
-                    <pre class="project-ascii fluids-ascii" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⡿⣷⣤⠴⠛
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠶⠯⣿⡿⠛⠻⠛⠂⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣐⠋⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠌⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣐⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⡠⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⢀⠬⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⣰⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⢰⣶⣾⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⢠⣶⣿⣿⣿⣷⣶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠹⠿⠿⠀⠀⠸⠀                       
-                    </pre>
+                    <pre class="project-ascii fluids-ascii" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⡿⣷⣤⠴⠛
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠶⠯⣿⡿⠛⠻⠛⠂
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣐⠋
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠌
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣐⠉
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡒
+⠀⠀⠀⠀⠀⠀⠀⠀⡠⠃
+⠀⠀⠀⠀⠀⠀⢀⠬⠁
+⠀⠀⠀⠀⠀⣰⣿⠇
+⠀⠀⢰⣶⣾⡟⠁
+⢠⣶⣿⣿⣿⣷⣶⣄
+⠀⠀⠹⠿⠿⠀⠀⠸</pre>
                     <div class="project-placeholder">Fluid Mechanics</div>
                 </div>
                 <div class="project-content">
@@ -574,26 +576,24 @@ ejm   `.__|_______.'</pre>
 
             <div class="project-card" data-project="10">
                 <div class="project-image">
-                    <pre class="project-ascii systems-ascii" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⠉⣡⠀⠀⠈⠫⣲⢌⠒⣀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⡠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡘⠁⠀⠀⠙⢵⢄⠀⠀⠀⠁⠚⠯⢆⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⠟⠛⠀⡠⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢇⡀⠀⠀⠀⠀⠛⢟⣄⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠄⣊⢆⢠⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⡘⠪⣦⡀⠀⠀⠀⠀⠙⢥⡄⠀⠀⢸⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠔⡂⠡⠂⠈⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢣⠀⠀⠻⢆⠀⠀⠀⠀⠀⡮⠀⢀⠮⠄⠀⣀⡀⠀
+                    <pre class="project-ascii systems-ascii" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⠉⣡⠀⠀⠈⠫⣲⢌⠒⣀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⡠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡘⠁⠀⠀⠙⢵⢄⠀⠀⠀⠁⠚⠯⢆
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⠟⠛⠀⡠⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢇⡀⠀⠀⠀⠀⠛⢟⣄⠀⠀⠀⠀⢸
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠄⣊⢆⢠⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⡘⠪⣦⡀⠀⠀⠀⠀⠙⢥⡄⠀⠀⢸
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠔⡂⠡⠂⠈⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢣⠀⠀⠻⢆⠀⠀⠀⠀⠀⡮⠀⢀⠮⠄⠀⣀⡀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠠⠐⠈⠕⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡱⢄⡀⠻⢆⠀⠀⠀⠀⣇⠷⠋⠀⢀⡀⠤⠚⢹
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠠⠔⠂⠁⡀⠀⠉⠐⠛⠒⠒⠒⠌⡁⠤⠒⢈⡁⠤⠒⠈⠁
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠠⠔⠂⠉⠀⠀⠀⠀⠀⠀⠈⠁⠀⡀⠠⠐⠀⡁⠤⠐⠈⠁⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢀⡰⠆⢉⡉⠉⠁⠆⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠶⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠆⠉⢀⡰⠆⠁⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⢀⠖⠉⡠⠂⠀⠀⢀⡀⠠⠘⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠠⠔⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠠⠐⢈⡀⠤⠒⠈⠀⠀⠀⠀⠀⢀⠜⡀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⢀⠃⠀⠎⠀⠁⠀⠙⠀⠀⠀⠀⠀⠈⠆⠀⠀⠀⢀⠀⠔⠂⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠠⠔⠂⡁⠠⠐⠀⠁⠀⠀⠀⠀⠀⠀⠀⢀⠔⡡⠊⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠨⠀⠠⠀⠀⠀⠀⠀⢄⠀⠀⠀⠀⠀⢸⠤⠂⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠄⠂⣉⠠⠔⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢂⠠⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠸⠀⠀⡀⠀⠀⠀⠀⠈⢆⠀⠀⠀⠀⡘⠀⠀⠀⠀⠀⠀⠀⢀⡀⠤⠒⢈⠀⠄⠂⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠔⡈⠔⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠡⡀⠱⡀⠀⠀⠀⠀⠀⠱⢀⠀⡰⠁⠀⠀⠀⡀⠠⠐⢈⡁⠤⠒⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡜⣤⠔⡈⠔⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⣤⠐⠈⢢⡌⢢⠀⠀⠀⠀⠀⡄⠋⠀⢠⡄⠂⠁⣤⠐⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠊⠀⠈⡎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⣀⣄⠂⠈⠀⢀⡀⠀⠈⠁⠓⠒⠒⠂⡁⠠⠒⢈⡀⠤⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠮⠄⠒⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠧⠄⠉⣁⣀⠒⠒⠤⠤⠀⡠⠔⠂⡁⠤⠒⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠉⠁⠀⠒⠒⠓⠀⠁⠀⠀⠀
-                    </pre>
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠠⠔⠂⠉⠀⠀⠀⠀⠀⠀⠈⠁⠀⡀⠠⠐⠀⡁⠤⠐⠈⠁
+⠀⠀⠀⠀⠀⠀⠀⢀⡰⠆⢉⡉⠉⠁⠆⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠶⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠆⠉⢀⡰⠆⠁⠀⠀⠀⡀
+⠀⠀⠀⠀⠀⢀⠖⠉⡠⠂⠀⠀⢀⡀⠠⠘⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠠⠔⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠠⠐⢈⡀⠤⠒⠈⠀⠀⠀⠀⠀⢀⠜⡀
+⠀⠀⠀⠀⢀⠃⠀⠎⠀⠁⠀⠙⠀⠀⠀⠀⠀⠈⠆⠀⠀⠀⢀⠀⠔⠂⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠠⠔⠂⡁⠠⠐⠀⠁⠀⠀⠀⠀⠀⠀⠀⢀⠔⡡⠊
+⠀⠀⠀⠀⠨⠀⠠⠀⠀⠀⠀⠀⢄⠀⠀⠀⠀⠀⢸⠤⠂⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠄⠂⣉⠠⠔⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢂⠠⠈
+⠀⠀⠀⠀⠸⠀⠀⡀⠀⠀⠀⠀⠈⢆⠀⠀⠀⠀⡘⠀⠀⠀⠀⠀⠀⠀⢀⡀⠤⠒⢈⠀⠄⠂⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠔⡈⠔⠁
+⠀⠀⠀⠀⠀⠡⡀⠱⡀⠀⠀⠀⠀⠀⠱⢀⠀⡰⠁⠀⠀⠀⡀⠠⠐⢈⡁⠤⠒⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡜⣤⠔⡈⠔⠈
+⠀⠀⠀⠀⣤⠐⠈⢢⡌⢢⠀⠀⠀⠀⠀⡄⠋⠀⢠⡄⠂⠁⣤⠐⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠊⠀⠈⡎
+⣀⣄⠂⠈⠀⢀⡀⠀⠈⠁⠓⠒⠒⠂⡁⠠⠒⢈⡀⠤⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠮⠄⠒⠊⠁
+⠧⠄⠉⣁⣀⠒⠒⠤⠤⠀⡠⠔⠂⡁⠤⠒⠈⠁
+⠀⠀⠀⠀⠀⠉⠁⠀⠒⠒⠓⠀⠁</pre>
                     <div class="project-placeholder">System Dynamics</div>
                 </div>
                 <div class="project-content">
@@ -623,7 +623,7 @@ ejm   `.__|_______.'</pre>
 |         _  \ |
  \ \ ,  /      |
   || |-_\__   /
- ((_/`(____,-' </pre>
+ ((_/`(____,-'</pre>
                     <div class="project-placeholder">Heat Transfer</div>
                 </div>
                 <div class="project-content">
@@ -646,11 +646,10 @@ ejm   `.__|_______.'</pre>
             <div class="project-card" data-project="12">
                 <div class="project-image">
                     <pre class="project-ascii mechatronics-ascii" aria-hidden="true">,_     _
- ___  ___  __  __  _    
-/   \/ __||  \/  || |   
-| - |\__ \| |\/| || |__ 
-|_|_||___/|_|  |_||____|
-                    </pre>
+ ___  ___  __  __  _
+/   \/ __||  \/  || |
+| - |\__ \| |\/| || |__
+|_|_||___/|_|  |_||____|</pre>
 
                     <div class="project-placeholder">Mechatronics</div>
                 </div>
@@ -679,8 +678,7 @@ ejm   `.__|_______.'</pre>
 
             <div class="project-card" data-project="13">
                 <div class="project-image">
-                    <pre class="project-ascii ethics-ascii" aria-hidden="true">
-    (\
+                    <pre class="project-ascii ethics-ascii" aria-hidden="true">    (\
 \'\
  \'\     __________
  / '|   ()_________)
@@ -712,26 +710,25 @@ ejm   `.__|_______.'</pre>
 
             <div class="project-card" data-project="14">
                 <div class="project-image">
-                    <pre class="project-ascii" aria-hidden="true">              
-            .//..\`           
-            .//.++=``           
-           ///++++=`\           
-          //=++++++=\\          
-         `/=++++++++=\`         
-      /.```=+++++++++`\  /.`    
-     //\```++++*#++++=\.//\`    
-    `/==\ `++++/%\\+++=..=``    
-    ``++\.`++++/@@\+++++++``    
-    //**\.++**/@@@`**+++*+``    
-   `/+*******/%@@@%#******\\    
-   `\\******#%@@@@@#******+\`   
-    \`*****%@@@@@@#*#*****+/`   
-    `\+***#@@@@@@%##%#****`/    
-     \\\**%%%%%%%##%%%***+/`    
-      \\\*#%%%%%%%%%%#**+//     
-       \\\\#%%%%%%%%#//.//      
-        .\\....\/...../..       
-               ** </pre>
+                    <pre class="project-ascii ht-lab-ascii" aria-hidden="true">         .//..\`
+         .//.++=``
+        ///++++=`\
+       //=++++++=\\
+      `/=++++++++=\`
+   /.```=+++++++++`\  /.`
+  //\```++++*#++++=\.//\`
+ `/==\ `++++/%\\+++=..=``
+ ``++\.`++++/@@\+++++++``
+ //**\.++**/@@@`**+++*+``
+`/+*******/%@@@%#******\\
+`\\******#%@@@@@#******+\`
+ \`*****%@@@@@@#*#*****+/`
+ `\+***#@@@@@@%##%#****`/
+  \\\**%%%%%%%##%%%***+/`
+   \\\*#%%%%%%%%%%#**+//
+    \\\\#%%%%%%%%#//.//
+     .\\....\/...../..
+            **</pre>
                     <div class="project-placeholder">HT Lab</div>
                 </div>
 
@@ -765,7 +762,11 @@ ejm   `.__|_______.'</pre>
     <!-- Classes Section -->
     <section id="classes" class="classes">
         <div class="container">
-            <h2 class="section-title">Classes & Courses</h2>
+            <h2 class="section-title">Classes &amp; Courses</h2>
+            <section class="coursework-reflections" id="coursework-reflections">
+                <h3>Coursework Reflections</h3>
+                <p>Throughout my time at Cornell University, I have taken 142 credit hours of coursework which breaks down to roughly 20.3 credits per semester; this thoroughput highlights my interest in academia and my love of learning, as it is typical for most students to take 15-16 credits per semester. I have taken a wide variety of courses to improve my mathematics and physics capabilities, as well as many mechanical engineering courses that were intended to improve my ability as a mechanical engineer. The courses I have enjoyed most have involved robotics, computer science, and have leaned heavily into the derivations behind the equations. I hope to leverage these skills to make a lasting impact as a PhD candidate in a research program. Many of the project cards seen on my website have been from my coursework, but I am by far most pleased with my work on the soft robotic fish, my work in the Aerospace Adversary Lab, and my work in the HRC2 Lab. I have been fortunate to have had the opportunity to work with great mentors including Dr. Naughton, Dr. Hoffman, and Dr. Falco, and I accredit many more professors for their role in shaping my interests.</p>
+            </section>
             <div class="classes-content">
                 <div class="class-category">
                     <h3>Completed Courses</h3>
@@ -858,14 +859,6 @@ ejm   `.__|_______.'</pre>
                 </div>
                 
             </div>
-        </div>
-    </section>
-
-    <!-- Add coursework reflections here. Remove hidden when ready to show the section. -->
-    <section id="coursework-reflections" class="classes" hidden>
-        <div class="container">
-            <h2 class="section-title">Coursework Reflections</h2>
-            Throughout my time at Cornell University, I have taken 142 credit hours of coursework which breaks down to roughly 20.3 credits per semester; this thoroughput highlights my interest in academia and my love of learning, as it is typical for most students to take 15-16 credits per semester. I have taken a wide variety of courses to improve my mathematics and physics capabilities, as well as many mechanical engineering courses that were intended to improve my ability as a mechanical engineer. The courses I have enjoyed most have involved robotics, computer science, and have leaned heavily into the derivations behind the equations. I hope to leverage these skills to make a lasting impact as a PhD candidate in a research program. Many of the project cards seen on my website have been from my coursework, but I am by far most pleased with my work on the soft robotic fish, my work in the Aerospace Adversary Lab, and my work in the HRC2 Lab. I have been fortunate to have had the opportunity to work with great mentors including Dr. Naughton, Dr. Hoffman, and Dr. Falco, and I accredit many more professors for their role in shaping my interests. 
         </div>
     </section>
 

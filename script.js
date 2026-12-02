@@ -1100,81 +1100,166 @@ console.log('Personal website loaded successfully! 🚀');
     const daysSlider = document.getElementById('activity-days');
     if (!daysSlider) return;
 
-    const lastCommitNode = document.getElementById('github-last-commit');
-    const mostActiveNode = document.getElementById('github-most-active');
-    const daysValueNode = document.getElementById('activity-days-value');
+    const lastCommit = document.getElementById('github-last-commit');
+    const mostActive = document.getElementById('github-most-active');
+    const branchList = document.getElementById('github-branches');
+    const graph = document.getElementById('github-commit-bars');
+    const graphSummary = document.getElementById('github-commit-summary');
+    const graphDates = document.getElementById('github-commit-dates');
+    const windowNote = document.getElementById('activity-window-note');
+    const daysValue = document.getElementById('activity-days-value');
     const username = 'JonathanDistler';
-    let repositories = [];
+    const day = 86400000;
+    const end = (Math.floor(Date.now() / day) + 1) * day;
+    const api = 'https://api.github.com';
+    const fullDate = new Intl.DateTimeFormat(undefined, {
+        year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+    });
+    const shortDate = new Intl.DateTimeFormat(undefined, {
+        month: 'short', day: 'numeric', timeZone: 'UTC'
+    });
+    let activity;
 
-    const formatDate = (date) => new Intl.DateTimeFormat(undefined, {
-        year: 'numeric', month: 'short', day: 'numeric'
-    }).format(date);
+    function link(label, url) {
+        const anchor = document.createElement('a');
+        anchor.textContent = label;
+        anchor.href = url;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        return anchor;
+    }
+
+    const commitCount = (count) => `${count} ${count === 1 ? 'commit' : 'commits'}`;
 
     function renderActivity() {
         const days = Number(daysSlider.value);
-        daysValueNode.textContent = days;
-        const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
-        const totals = repositories.map((repo) => ({
-            ...repo,
-            count: repo.commits.filter((commit) => commit.date >= cutoff).length
-        })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+        daysValue.textContent = days;
+        if (!activity) return;
+
+        const start = end - days * day;
+        const inWindow = (commit) => commit.date >= start && commit.date < end;
+        const totals = activity.repositories.map((repo) => ({
+            ...repo, recent: [...repo.commits.values()].filter(inWindow)
+        })).sort((a, b) => b.recent.length - a.recent.length || a.name.localeCompare(b.name));
         const leader = totals[0];
 
-        if (!leader || leader.count === 0) {
-            mostActiveNode.textContent = 'No public commits in this window';
-            return;
+        mostActive.textContent = 'No commits found in this window';
+        if (leader?.recent.length) {
+            mostActive.replaceChildren(link(leader.name, leader.html_url), ` · ${commitCount(leader.recent.length)}`);
         }
-        mostActiveNode.innerHTML = `<a href="${leader.url}" target="_blank" rel="noopener noreferrer">${leader.name}</a> · ${leader.count} ${leader.count === 1 ? 'commit' : 'commits'}`;
+
+        branchList.replaceChildren();
+        for (const { repo, name, pushed, commits } of activity.branches.filter((branch) => branch.pushed >= start).slice(0, 4)) {
+            const item = document.createElement('li');
+            const branchUrl = `${repo.html_url}/tree/${encodeURIComponent(name)}`;
+            const count = commits?.filter(inWindow).length;
+            const summary = count === undefined ? 'commit history unavailable' : commitCount(count) + ' in branch history';
+            item.append(link(`${repo.name} / ${name}`, branchUrl), ` · pushed ${shortDate.format(pushed)} · ${summary}`);
+            branchList.appendChild(item);
+        }
+        if (!branchList.children.length) {
+            const item = document.createElement('li');
+            item.textContent = activity.eventsAvailable ? 'No recent non-default branch pushes found' : 'Branch activity is temporarily unavailable';
+            branchList.appendChild(item);
+        }
+
+        const daysPerBar = Math.ceil(days / 14);
+        const commits = totals.flatMap((repo) => repo.recent);
+        const counts = Array(Math.ceil(days / daysPerBar)).fill(0);
+        for (const commit of commits) counts[Math.floor((commit.date - start) / (daysPerBar * day))]++;
+        const peak = Math.max(1, ...counts);
+        graph.replaceChildren(...counts.map((count, index) => {
+            const bar = document.createElement('span');
+            const from = start + index * daysPerBar * day;
+            const to = Math.min(end, from + daysPerBar * day) - day;
+            const dates = from === to ? shortDate.format(from) : `${shortDate.format(from)}–${shortDate.format(to)}`;
+            bar.style.setProperty('--bar-height', `${100 * count / peak}%`);
+            bar.title = `${dates}: ${commitCount(count)}`;
+            return bar;
+        }));
+        graphDates.firstElementChild.textContent = shortDate.format(start);
+        graphDates.lastElementChild.textContent = shortDate.format(end - day);
+        graphSummary.textContent = `${commitCount(commits.length)} over ${days} days · up to ${daysPerBar} ${daysPerBar === 1 ? 'day' : 'days'} per bar`;
+        graph.parentElement.hidden = false;
     }
 
-    daysSlider.addEventListener('input', renderActivity);
+    async function fetchList(path, emptyStatuses = []) {
+        const response = await fetch(api + path);
+        if (emptyStatuses.includes(response.status)) return [];
+        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+        return response.json();
+    }
 
     async function loadActivity() {
         try {
-            const repoResponse = await fetch(`https://api.github.com/users/${username}/repos?type=owner&sort=pushed&per_page=100`);
-            if (!repoResponse.ok) throw new Error('GitHub repository request failed');
-            const repoList = (await repoResponse.json())
-                .filter((repo) => !repo.fork)
-                .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0))
-                .slice(0, 30);
+            const [repos, events] = await Promise.all([
+                fetchList(`/users/${username}/repos?type=owner&sort=pushed&per_page=100`),
+                fetchList(`/users/${username}/events/public?per_page=100`).catch(() => null)
+            ]);
+            const repositories = repos.filter((repo) => !repo.fork).slice(0, 30);
+            const byId = new Map(repositories.map((repo) => [repo.id, repo]));
+            const recentBranches = new Map();
+            for (const event of events ?? []) {
+                const repo = byId.get(event.repo.id);
+                const ref = event.payload.ref ?? '';
+                if (event.type !== 'PushEvent' || !repo || !ref.startsWith('refs/heads/')) continue;
+                const name = ref.slice('refs/heads/'.length);
+                const pushed = Date.parse(event.created_at);
+                const key = `${repo.id}/${name}`;
+                if (name !== repo.default_branch && !recentBranches.has(key) && Number.isFinite(pushed)) {
+                    recentBranches.set(key, { repo, name, pushed });
+                }
+            }
+            const branches = [...recentBranches.values()].sort((a, b) => b.pushed - a.pushed).slice(0, 12);
+            const histories = [...repositories.map((repo) => ({ repo })), ...branches];
+            let loaded = 0;
+            for (const repo of repositories) repo.commits = new Map();
 
-            const results = [];
-            for (let start = 0; start < repoList.length; start += 5) {
-                const batch = repoList.slice(start, start + 5);
-                const batchResults = await Promise.all(batch.map(async (repo) => {
+            for (let index = 0; index < histories.length; index += 5) {
+                await Promise.all(histories.slice(index, index + 5).map(async (history) => {
+                    const { repo, name } = history;
+                    const params = new URLSearchParams({ author: username, per_page: '100' });
+                    if (name) params.set('sha', name);
                     try {
-                        const response = await fetch(`https://api.github.com/repos/${username}/${encodeURIComponent(repo.name)}/commits?author=${username}&per_page=100`);
-                        if (!response.ok) return { repo, commits: [] };
-                        const commits = await response.json();
-                        return {
-                            repo,
-                            commits: commits.map((item) => ({
-                                date: new Date(item.commit.author?.date || item.commit.committer?.date).getTime(),
-                                url: item.html_url
-                            })).filter((commit) => Number.isFinite(commit.date))
-                        };
+                        const items = await fetchList(`/repos/${username}/${encodeURIComponent(repo.name)}/commits?${params}`,
+                            name ? [] : [409]);
+                        history.commits = items.map((item) => ({
+                            sha: item.sha,
+                            date: Date.parse(item.commit.author?.date || item.commit.committer?.date),
+                            message: item.commit.message,
+                            url: item.html_url,
+                            repository: repo.name
+                        })).filter((commit) => Number.isFinite(commit.date));
+                        for (const commit of history.commits) repo.commits.set(commit.sha, commit);
+                        loaded++;
                     } catch {
-                        return { repo, commits: [] };
+                        // A deleted branch or failed request should leave other histories usable.
                     }
                 }));
-                results.push(...batchResults);
             }
+            if (histories.length && !loaded) throw new Error('No commit histories loaded');
 
-            repositories = results.map(({ repo, commits }) => ({
-                name: repo.name,
-                url: repo.html_url,
-                commits
-            }));
-
-            const latest = repositories.flatMap((repo) => repo.commits)
-                .sort((a, b) => b.date - a.date)[0];
-            lastCommitNode.textContent = latest ? formatDate(new Date(latest.date)) : 'No recent public commits found';
+            activity = { repositories, branches, eventsAvailable: events !== null };
+            const latest = repositories.flatMap((repo) => [...repo.commits.values()])
+                .reduce((newest, commit) => !newest || commit.date > newest.date ? commit : newest, null);
+            lastCommit.textContent = 'No public commits found';
+            if (latest) {
+                const subject = latest.message.split('\n')[0] || 'View commit';
+                const commitLink = link(subject, latest.url);
+                commitLink.title = latest.message;
+                const metadata = document.createElement('span');
+                metadata.textContent = `${latest.repository} · ${fullDate.format(latest.date)}`;
+                lastCommit.replaceChildren(commitLink, metadata);
+            }
+            if (loaded < histories.length || events === null) windowNote.append(' Some GitHub activity could not be loaded.');
             renderActivity();
         } catch {
-            lastCommitNode.textContent = 'Activity is temporarily unavailable';
-            mostActiveNode.textContent = 'Activity is temporarily unavailable';
+            lastCommit.textContent = 'Activity is temporarily unavailable';
+            mostActive.textContent = 'Activity is temporarily unavailable';
+            branchList.firstElementChild.textContent = 'Activity is temporarily unavailable';
         }
     }
 
+    daysSlider.addEventListener('input', renderActivity);
     loadActivity();
 })();

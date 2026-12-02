@@ -225,6 +225,34 @@ body {
 .github-stat span, .activity-range-label { font-size: 0.78rem; opacity: 0.8; }
 .github-stat strong { font-size: 0.98rem; line-height: 1.4; overflow-wrap: anywhere; }
 .github-stat strong a { font-size: inherit; }
+#github-last-commit > span { display: block; font-weight: 400; }
+.github-branches {
+    list-style: none;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+}
+.github-branches li + li { margin-top: 0.3rem; }
+.github-commit-graph { margin: 0.55rem 0; font-size: 0.75rem; }
+.github-commit-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 3.5rem;
+    margin: 0.35rem 0 0.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+.github-commit-bars span {
+    flex: 1;
+    height: var(--bar-height);
+    min-height: 2px;
+    border-radius: 3px 3px 0 0;
+    background: #e5e0ff;
+}
+.github-commit-dates {
+    display: flex;
+    justify-content: space-between;
+    opacity: 0.8;
+}
 .activity-range-label { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.25rem; }
 .activity-range-label strong { color: white; font-size: 0.82rem; opacity: 1; }
 #activity-days { width: 100%; accent-color: #e5e0ff; cursor: pointer; }
@@ -435,8 +463,6 @@ section {
 
 .sofi-fish-ascii {
     font-size: 0.65rem;
-    top: 0;
-    transform: translateX(-50%);
 }
 
 /* Adversary lab – plane */
@@ -501,13 +527,11 @@ section {
 }
 
 .ethics-ascii {
-    top: 43%;
     font-size: 0.9rem;
 }
 
-.ethics-ascii + .project-placeholder {
-    align-self: flex-end;
-    margin-bottom: 1rem;
+.ht-lab-ascii {
+    font-size: 0.5rem;
 }
 
 .project-img {
@@ -522,6 +546,8 @@ section {
 }
 
 .project-placeholder {
+    padding: 0 1rem;
+    text-align: center;
     color: white;
     font-size: 1.2rem;
     font-weight: 500;
@@ -1119,13 +1145,22 @@ section {
     }
 }
 
-.classes-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+.coursework-reflections {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-left: 4px solid #667eea;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.coursework-reflections h3 {
+    margin-bottom: 0.6rem;
+    color: #2d3748;
 }
 
 .class-category h3 {
+    text-align: center;
     font-size: 1.8rem;
     margin-bottom: 2rem;
     color: #2d3748;
@@ -1185,7 +1220,7 @@ section {
 
 .courses-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 0.8rem;
 }
 
@@ -1309,11 +1344,6 @@ section {
     }
     
     .cv-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-    
-    .classes-content {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
