@@ -512,7 +512,10 @@ const projectData = {
         `,
         links: [
             { text: "GitHub Repository", url: "https://github.com/JonathanDistler/AerospaceAdversarySP26/tree/main", type: "primary" },
-            { text: "Open PDF", url: "assets/resume/AdversaryFA25.pdf", type: "primary" }
+            { text: "Open PDF", url: "assets/resume/AdversaryFA25.pdf", type: "primary" },
+            { text: "Senior Design Report (PDF)", url: "assets/resume/Senior_Design.pdf", type: "primary" },
+            { text: "Drone Rotation AIAA Abstract (PDF)", url: "assets/resume/Drone_Rotation_AIAA_Abstract.pdf", type: "primary" },
+            { text: "MagpieMark GitHub", url: "https://github.com/JonathanDistler/MagpieMark", type: "primary" }
         ]
     },
     3: {
@@ -819,6 +822,23 @@ const projectData = {
     details: "",
     links: [
         { text: "Read Essay (PDF)", url: "assets/resume/Ethics_Final_Paper.pdf", type: "primary" }
+    ]
+},
+14: {
+    title: "MAE 4272 Fluids and Heat Transfer Lab: Wind Turbine Blade Design",
+    placeholder: "HT Lab",
+    description: "",
+    tech: ["Technical Writing", "Fluid Dynamics", "Airfoils"],
+    images: [
+        { src: "images/blade_shape.png", caption: "Wind Turbine Blade Shape" },
+        { src: "images/blade_power_results.png", caption: "Blade Power Results" },
+        { src: "images/blade_fbd.png", caption: "Blade Free-Body Diagram" }
+    ],
+    details: "",
+    links: [
+        // Uncomment after saving the finished PDFs in assets/resume/.
+        // { text: "Wind Turbine Blade Design Lab Report (PDF)", url: "assets/resume/Fluids_and_Heat_Transfer_Lab.pdf", type: "primary" },
+        // { text: "Personal Work (PDF)", url: "assets/resume/MAE_4272_Personal_Work.pdf", type: "primary" }
     ]
 }
 };

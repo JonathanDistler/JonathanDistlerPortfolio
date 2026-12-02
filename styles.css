@@ -723,7 +723,8 @@ section {
     border-radius: 20px;
     font-size: 0.9rem;
     font-weight: 500;
-    white-space: nowrap;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .publication-details p {
@@ -741,6 +742,19 @@ section {
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 1rem;
+}
+
+.publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.publication-links .btn {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
 }
 
 .research-interests {
