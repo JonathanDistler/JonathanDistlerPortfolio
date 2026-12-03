@@ -437,7 +437,6 @@ revealElements.forEach(element => {
 const projectData = {
     1: {
         title: "Soft Fish (SoFi) Prototype",
-        placeholder: "Soft Fish Tail Optimization",
         description: "Soft robotic fish tail optimization project for ETH Zurich SRL, featuring computer vision analysis, MuJoCo simulation, and experimental validation.",
         tech: ["Python", "MATLAB", "C++", "MuJoCo", "Computer Vision"],
         images: [
@@ -481,7 +480,6 @@ const projectData = {
     },
     2: {
         title: "Adversary GPS Setup",
-        placeholder: "Aerospace Adversary",
         description: "Experimental testing setup as a part of the Cornell Aerospace Adversary Lab. Involved the implementation of a GPS-localization system to accurately measure (and filter) positional data of a drone",
         tech: ["CAD Design", "Prototyping", "DFX", "Testing Protocols"],
         images: [
@@ -520,7 +518,6 @@ const projectData = {
     },
     3: {
         title: "Hyperloop Project Team",
-        placeholder: "Hyperloop Project Team",
         description: "Cornell Project Team developing novel techniques and technologies to be implemented within the Hyperloop framework, such as battery-pack enclosures, wire-harnesses, and micro-controller holders",
         tech: ["CAD Design", "Prototyping", "DFX", "Testing Protocols"],
         images: [
@@ -559,7 +556,6 @@ const projectData = {
     },
     4: {
         title: "HRC2: Human Robot Interaction",
-        placeholder: "HRC2 Project",
         description: "Project as part of the Human-Robot Collaboration and Companionship Laboratory at Cornell University. My work involved developing a PDDL to represent a cooking task. Then, implementing an algorithm to follow the solved action space using the Stretch RE1 robot.",
         tech: ["Hello Robot", "Robotic Hardware", "ROS 2", "PDDL"],
         images: [],
@@ -587,7 +583,6 @@ const projectData = {
     },
     5: {
         title: "Game of Life Simulation",
-        placeholder: "Game of Life",
         description: "Interactive cellular automaton simulation with custom rule sets, featuring multiple generation tracking and Conway's Game of Life implementation.",
         tech: ["HTML", "JavaScript", "CSS", "Algorithms"],
         images: [
@@ -620,7 +615,6 @@ const projectData = {
     },
     6: {
         title: "Original Design Prototype",
-        placeholder: "Design Prototype",
         description: "Innovative design prototype showcasing creative engineering solutions and novel approaches to complex technical challenges.",
         tech: ["CAD Design", "Prototyping", "DFX", "Testing Protocols"],
         images: [
@@ -660,7 +654,6 @@ const projectData = {
     },
     7: {
         title: "Household CAD Practice",
-        placeholder: "CAD Practice",
         description: "Development of a 1:1 CAD to real-world model of a Seiko Arabic Dial Watch",
         tech: ["CAD Design", "Prototyping", "DFX", "Testing Protocols"],
         images: [
@@ -690,7 +683,6 @@ const projectData = {
     },
     8: {
         title: "Mechanics of Materials (MAE 3270): Torque Wrench Analysis",
-        placeholder: "Mechanics of Materials",
         description: "Comprehensive Mechanics of Materials notes and worked examples from MAE 3270, covering stress, strain, beams, torsion, and failure criteria for a beam in bending.",
         tech: ["Mechanics of Materials", "ANSYS", "Matlab","Granta"],
         images: [
@@ -716,7 +708,6 @@ const projectData = {
     },
     9: {
         title: "Fluid Mechanics (MAE 3230): Fluidic Machine Dissection",
-        placeholder: "Fluid Mechanics",
         description: "Comprehensive final project for MAE 3230 (Introductory Fluid Mechanics) course. This project involved dissecting a weed-eater, then describing the fluid mechanics of the machine using comprehensive vocabulary, then developing a script and making a short-video.",
         tech: ["Fluid Mechanics", "Hardware Intuition", "Video Editing"],
         images: [
@@ -738,7 +729,6 @@ const projectData = {
     },
     10: {
         title: "System Dynamics (MAE 3260): LQR Control of Ball on a Ramp",
-        placeholder: "System Dynamics",
         description: "Linear Quadratic Regulator (LQR) control system implementation for stabilizing a ball on a ramp, demonstrating advanced control theory and system dynamics.",
         tech: ["Control Systems", "LQR", "Advanced System Dynamics", "MATLAB"],
         images: [
@@ -766,7 +756,6 @@ const projectData = {
     },
     11: {
         title: "Heat Transfer (MAE 3240): Problem Set Discussion and Derivation",
-        placeholder: "Heat Transfer",
         description: "Project as a part of MAE 3240 (Heat Transfer). This project describes a derivation of a problem set question, as well as some of the takeaways from the problem set.",
         tech: ["Heat Transfer", "Figma", "Scientific Writing"],
         images: [],
@@ -789,7 +778,6 @@ const projectData = {
 
     12: {
     title: "Mechatronics Project",
-    placeholder: "Mechatronics",
     description: "Project is a part of MAE 3780 (Mechatronics). This project describes the process involved in the annual ASML Robot Competition in which teams compete to develop autonomous robots to pick up as many blocks as possible in a 1 minute time-frame.",
     tech: ["Mechatronics", "C", "Circuitry Design"],
     images: [],
@@ -816,7 +804,6 @@ const projectData = {
 },
 13: {
     title: "MAE 4300 Ethics Essay: The Boeing 737 MAX Crisis",
-    placeholder: "Engineers and Society",
     description: "I wrote this essay for Engineers and Society (MAE 4300). It analyzes the Boeing 737 MAX crisis and examines the ethical responsibilities of engineers and organizations, along with changes that could help prevent similar failures.",
     tech: ["Technical Writing", "Engineers and Society", "Ethics"],
     details: "",
@@ -826,7 +813,6 @@ const projectData = {
 },
 14: {
     title: "MAE 4272 Fluids and Heat Transfer Lab: Wind Turbine Blade Design",
-    placeholder: "HT Lab",
     description: "",
     tech: ["Technical Writing", "Fluid Dynamics", "Airfoils"],
     images: [
@@ -868,7 +854,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const link = projectLinks.get(window.location.hash);
         if (link) {
             activeProjectLink = link;
-            openProjectModal(link.closest('.project-card').dataset.project);
+            openProjectModal(link.closest('.project-card'));
         } else if (activeProjectLink) {
             closeProjectModal();
         }
@@ -942,8 +928,8 @@ function closeImageModal() {
     }
 }
 
-function openProjectModal(projectId) {
-    const project = projectData[projectId];
+function openProjectModal(card) {
+    const project = projectData[card.dataset.project];
     if (!project) return;
     
     // Ensure modal is available
@@ -954,7 +940,7 @@ function openProjectModal(projectId) {
 
     // Populate modal content
     document.getElementById('modalTitle').textContent = project.title;
-    document.getElementById('modalPlaceholder').textContent = project.placeholder;
+    document.getElementById('modalPlaceholder').textContent = card.querySelector('.project-placeholder').textContent.trim();
     document.getElementById('modalDescription').textContent = project.description;
 
     // Populate tech tags
