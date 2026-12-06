@@ -820,7 +820,20 @@ const projectData = {
         { src: "images/blade_power_results.png", caption: "Blade Power Results" },
         { src: "images/blade_fbd.png", caption: "Blade Free-Body Diagram" }
     ],
-    details: "",
+    details: `
+        <h3>Design and My Contributions</h3>
+        <p>Our goal was to design a wind turbine blade that produced peak power at 7 m/s and 1,000 RPM. The blade span was limited to 6 inches, the chord had to stay below 2 inches, and the rotor had to stay below 2,000 RPM during testing. We chose the NACA 6412 airfoil for its high lift-to-drag ratio and because its trailing edge was thick enough to 3D print. We used the full 6-inch span to maximize the swept area.</p>
+        <p>We set the local pitch using θ(r) = arctan(V<sub>wind</sub> / (ωr)) − α, where ω is the rotor’s angular speed and α is the angle of attack that maximizes the NACA 6412 lift-to-drag ratio. At a Reynolds number of 50,000, that angle was 3.75°. We divided the blade into 20 radial sections and calculated the pitch at each section for 7 m/s and 1,000 RPM.</p>
+        <p>We evaluated whether a taper was necessary and used MATLAB to check the untapered blade. The script divided the blade into sections, estimated flapwise and edgewise stresses, and checked the design against the material and B5Z torque-brake limits. My work included designing the blade’s radial pitch distribution, evaluating whether we could omit the taper, and drafting the experimental protocol.</p>
+
+        <h3>Wind Tunnel Testing</h3>
+        <p>We tested eight target wind speeds of 4, 5, 5.5, 6, 6.5, 7, 7.5, and 9 m/s. The corresponding mean measured speeds were 3.84, 4.89, 5.54, 6.17, 6.45, 7.01, 7.42, and 9.01 m/s. We tested more conditions below 7 m/s to reduce the likelihood of exceeding 2,000 RPM.</p>
+        <p>At each wind speed, we adjusted the fan frequency until the flow stabilized. We increased the torque-brake voltage in 0.5 V increments to slow the rotor until it stalled or the brake reached its 16.5 V operating limit. At each steady operating point, we recorded power, wind speed, and rotational speed from the Lab VI. We used those measurements to build power curves and identify the highest recorded power at each wind speed.</p>
+
+        <h3>Results and Limitations</h3>
+        <p>The highest measured output was 2.962 W at 7.39 m/s and 1,747 RPM. Those values were 5.57% and 74.7% above the target wind speed and rotor speed, respectively. The sweeps were incomplete, so the true peak power and its corresponding RPM remain unverified. The CAD met the 6-inch span and axial-clearance limits, with a measured axial extent of 1.607 inches. The highest logged rotor speed was approximately 1,913 RPM.</p>
+        <p>In the sweep nearest 7 m/s, the rotor produced 0.308 W at 997 RPM and 7.02 m/s. In that same sweep, it produced 1.433 W at 797 RPM, so 1,000 RPM did not maximize the measured power. We suspect that excitation of a blade bending mode may have reduced power near the design point. Further testing is needed to verify that hypothesis.</p>
+    `,
     links: [
         // Uncomment after saving the finished PDFs in assets/resume/.
         // { text: "Wind Turbine Blade Design Lab Report (PDF)", url: "assets/resume/Fluids_and_Heat_Transfer_Lab.pdf", type: "primary" },
