@@ -835,9 +835,24 @@ const projectData = {
         <p>In the sweep nearest 7 m/s, the rotor produced 0.308 W at 997 RPM and 7.02 m/s. In that same sweep, it produced 1.433 W at 797 RPM, so 1,000 RPM did not maximize the measured power. We suspect that excitation of a blade bending mode may have reduced power near the design point. Further testing is needed to verify that hypothesis.</p>
     `,
     links: [
-        // Uncomment after saving the finished PDFs in assets/resume/.
-        // { text: "Wind Turbine Blade Design Lab Report (PDF)", url: "assets/resume/Fluids_and_Heat_Transfer_Lab.pdf", type: "primary" },
-        // { text: "Personal Work (PDF)", url: "assets/resume/MAE_4272_Personal_Work.pdf", type: "primary" }
+        { text: "Wind Turbine Blade Design Lab Report (PDF)", url: "assets/resume/Fluids_and_Heat_Transfer_Lab.pdf", type: "primary" }
+    ]
+},
+15: {
+    title: "MAE 4110 Legged Robotics: Unitree Go2 Handstand",
+    description: "Our goal was to train the Unitree Go2 to shift its weight onto its front legs and balance in a handstand.",
+    tech: ["Technical Writing", "Reinforcement Learning", "Robotics", "Simulation"],
+    videos: [
+        { src: "assets/resume/MAE_4110_Final_Video.mp4", caption: "Final project presentation" }
+    ],
+    details: `
+        <h3>Experimental Design</h3>
+        <p>I designed one of two experiments to study how the robot could transition from a stable four-legged stance into a handstand using reinforcement learning.</p>
+        <h3>Hardware Test</h3>
+        <p>The hardware test used an older software bundle. To verify the simulation results, we would need to repeat the test with the same bundle we evaluated in simulation.</p>
+    `,
+    links: [
+        { text: "Handstand Experimental Design Report (PDF)", url: "assets/resume/Legged_Robotics_Final_Report.pdf", type: "primary" }
     ]
 }
 };
