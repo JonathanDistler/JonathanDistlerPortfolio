@@ -706,27 +706,6 @@ const projectData = {
             { text: "Open Mechanics of Materials PDF", url: "assets/resume/Mechanics_of_Materials.pdf", type: "primary" }
         ]
     },
-    9: {
-        title: "Fluid Mechanics (MAE 3230): Fluidic Machine Dissection",
-        description: "Comprehensive final project for MAE 3230 (Introductory Fluid Mechanics) course. This project involved dissecting a weed-eater, then describing the fluid mechanics of the machine using comprehensive vocabulary, then developing a script and making a short-video.",
-        tech: ["Fluid Mechanics", "Hardware Intuition", "Video Editing"],
-        images: [
-            { src: "images/bernoulli_graph.png", caption: "Bernoulli's Equation Graphical Analysis" },
-            { src: "images/bernoulli_eq.png", caption: "Bernoulli's Equation Derivation" }
-        ],
-        details: `
-            <h3>Key Features</h3>
-            <p>• Hardware dissection and analysis<br>
-            • Fluid mechanics principles application<br>
-            • Technical vocabulary and documentation<br>
-            
-            <h3>Technical Implementation</h3>
-            <p>The project involved hands-on dissection of a weed-eater to understand its internal fluid mechanics, including how fluids (air, fuel, exhaust) flow through the system. And how the user-inputs into the system, such as higher or lower throttle map to area differences within the carburetor, and an appropriate amount of fuel being mixed into oncoming air flow. We also investigated the role of the two-stroke internal combustion engine, and provided a relevant calculation given real-world measurements from our weed-wacker. The analysis required applying course concepts to real-world machinery, including Bernoulli's equation, the hydrostatic equation, and the Venturi effect.</p>
-        `,
-        links: [
-            { text: "View Video", url: "https://www.youtube.com/watch?v=ayXWChBD-kg", type: "primary" }
-        ]
-    },
     10: {
         title: "System Dynamics (MAE 3260): LQR Control of Ball on a Ramp",
         description: "Linear Quadratic Regulator (LQR) control system implementation for stabilizing a ball on a ramp, demonstrating advanced control theory and system dynamics.",
@@ -754,28 +733,6 @@ const projectData = {
             { text: "Open PDF Report", url: "assets/resume/Report_Portfolio.pdf", type: "primary" }
         ]
     },
-    11: {
-        title: "Heat Transfer (MAE 3240): Problem Set Discussion and Derivation",
-        description: "Project as a part of MAE 3240 (Heat Transfer). This project describes a derivation of a problem set question, as well as some of the takeaways from the problem set.",
-        tech: ["Heat Transfer", "Figma", "Scientific Writing"],
-        images: [],
-        details: `
-            <h3>Project as a part of MAE 3240 (Heat Transfer).</h3>
-            <p>This project describes a derivation of a problem set question, as well as some of the takeaways from the problem set.</p>
-            
-            <h3>Key Features</h3>
-            <p>• Figma designed graphic<br>
-            • Fourier analysis heat transfer methodology including Kirchhoff's law</p>
-            
-            <h3>Technical Implementation</h3>
-            <p>This project involved a mathematical derivation using 1D, steady-state approximations of a heat-transfer phenomena involving convection and radiation. This project also included work on improvizational learning tactics, and rules-of-thumb regarding heat transfer modes in different systems</p>
-        `,
-        links: [
-            { text: "Write-up PDF", url: "assets/resume/heat_transfer_write_up.pdf", type: "primary" },
-            { text: "Original Homework PDF", url: "assets/resume/Problem_set_1.pdf", type: "primary" }
-        ]
-    },
-
     12: {
     title: "Mechatronics Project",
     description: "Project is a part of MAE 3780 (Mechatronics). This project describes the process involved in the annual ASML Robot Competition in which teams compete to develop autonomous robots to pick up as many blocks as possible in a 1 minute time-frame.",
@@ -800,15 +757,6 @@ const projectData = {
     `,
     links: [
         { text: "Write-up PDF", url: "assets/resume/MAE_3780.pdf", type: "primary" }
-    ]
-},
-13: {
-    title: "MAE 4300 Ethics Essay: The Boeing 737 MAX Crisis",
-    description: "I wrote this essay for Engineers and Society (MAE 4300). It analyzes the Boeing 737 MAX crisis and examines the ethical responsibilities of engineers and organizations, along with changes that could help prevent similar failures.",
-    tech: ["Technical Writing", "Engineers and Society", "Ethics"],
-    details: "",
-    links: [
-        { text: "Read Essay (PDF)", url: "assets/resume/Ethics_Final_Paper.pdf", type: "primary" }
     ]
 },
 14: {

@@ -545,26 +545,10 @@ section {
     line-height: 1.05;
 }
 
-/* Fluid Mechanics – Unicode flow art */
-.fluids-ascii {
-    font-size: 0.3rem;
-    line-height: 1.05;
-}
-
-/* Heat Transfer – ASCII critter */
-.heat-transfer-ascii {
-    font-size: 0.6rem;
-    line-height: 1.05;
-}
-
 /* Mechatronics – ASCII critter */
 .mechatronics-ascii{
     font-size: 0.6rem;
     line-height: 1.05;
-}
-
-.ethics-ascii {
-    font-size: 0.9rem;
 }
 
 .ht-lab-ascii {
