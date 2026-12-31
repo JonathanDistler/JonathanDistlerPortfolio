@@ -726,10 +726,11 @@ ejm   `.__|_______.'</pre>
 <section id="robotics-experimentation" class="robotics">
     <div class="container">
         <h2 class="section-title">Ongoing Robotics Work</h2>
+        <p class="robotics-intro">I am currently working on several robotics projects to develop a more fundamental understanding of robotic hardware, from mechanical design and power transmission to sensing and embedded electronics. Rather than relying on commercially integrated actuators and sensors, I wanted to explore the design decisions underlying these systems.</p>
         <div class="robotics-row">
             <article class="project-content">
                 <h3>Wrist Actuator</h3>
-                <p>I’m designing a backdrivable wrist actuator in SolidWorks. A custom housing integrates a frameless motor and a two-stage planetary gearbox with an 11.24:1 reduction ratio. A through-bore provides space for cables. I’m also exploring magnetic encoders to measure motor and output shaft positions.</p>
+                <p>I am developing a backdrivable wrist actuator using a frameless motor and a custom integrated housing. The primary design constraints include maintaining a compact form factor, achieving sufficient output torque while preserving backdrivability, and accommodating a through-bore of at least 12 mm for cable routing. These constraints motivated the development of a two-stage planetary gearbox with an 11.24:1 reduction ratio. I also explored the integration of two magnetic encoders to independently measure motor and output position, alongside bearing selection, mechanical tolerances, and component packaging.</p>
                 <div class="project-links">
                     <a class="project-link" href="assets/resume/Wist_Acutator_Ortho.png" target="_blank" rel="noopener">Orthographic view</a>
                     <a class="project-link" href="assets/resume/Wrist_Actuator_Cutaway.png" target="_blank" rel="noopener">Cutaway view</a>
@@ -737,17 +738,14 @@ ejm   `.__|_______.'</pre>
             </article>
             <article class="project-content">
                 <h3>Robotic Gripper Design</h3>
-                <p>I’m developing a robotic gripper that uses force-sensitive resistors for tactile feedback. In KiCad, I designed a signal conditioning circuit with voltage dividers and low-pass filters. The filters have a nominal cutoff frequency of 1.59 kHz.</p>
+                <p>I am developing a robotic gripper with integrated tactile sensing to better understand the relationship between mechanical design, sensor integration, and signal acquisition. This involved exploring PCB design in KiCad and developing signal conditioning circuitry for force-sensitive resistors, incorporating voltage dividers and low-pass filters with a nominal cutoff frequency of 1.59 kHz.</p>
                 <div class="project-links">
                     <a class="project-link" href="assets/resume/KiCAD_Circuit.png" target="_blank" rel="noopener">KiCad circuit schematic</a>
                     <a class="project-link" href="assets/resume/KiCAD_PCB.png" target="_blank" rel="noopener">KiCad PCB layout</a>
                 </div>
             </article>
         </div>
-        <div class="robotics-footer">
-            <p>Both designs are headed toward fabrication, assembly, and testing. Fabrication is paused over the holiday break.</p>
-            <a class="project-link" href="https://github.com/JonathanDistler/RoboticsProjects" target="_blank" rel="noopener">View both projects on GitHub</a>
-        </div>
+        <p class="robotics-footer">Both projects are progressing toward manufacturing, assembly, and experimental validation. My broader goal is to strengthen my ability to develop robotic systems, from designing individual components to integrating them into a working system. I know that no design project is complete until I build and test it. With that being said, fabrication is on hold given the lack of facilities at my disposal.</p>
     </div>
 </section>
 
