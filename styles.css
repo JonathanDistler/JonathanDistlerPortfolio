@@ -456,6 +456,61 @@ section {
     gap: 2rem;
 }
 
+.robotics {
+    background: #f7f9fc;
+}
+
+.robotics-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.robotics-row article + article {
+    border-left: 1px solid #e2e8f0;
+}
+
+.robotics-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    color: #4a5568;
+}
+
+.robotics-footer p {
+    max-width: 65ch;
+}
+
+.robotics .project-link {
+    color: #4355b9;
+    text-align: center;
+}
+
+.robotics .project-link:hover {
+    color: white;
+    background: #4355b9;
+}
+
+@media (max-width: 800px) {
+    .robotics-row {
+        grid-template-columns: 1fr;
+    }
+
+    .robotics-row article + article {
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .robotics-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 .project-card {
     cursor: pointer;
     background: white;
